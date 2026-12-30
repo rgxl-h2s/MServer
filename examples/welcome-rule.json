@@ -1,0 +1,11 @@
+{
+  "executable": false,
+  "rule": {
+    "name": "Welcome new players",
+    "condition": "Player joins",
+    "conditionDetails": "",
+    "action": "Send message",
+    "details": "Welcome, {player}! Read the community guide to get started."
+  },
+  "note": "Design example only. No plugin is generated or executed."
+}

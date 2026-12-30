@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <meta name="description" content="A calmer, clearer way to prepare your Minecraft server. Create a profile, design rules, and export a portable setup package.">
+  <title>MServer Studio — Build your server, your way</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="wordmark" href="index.html" aria-label="MServer Studio home"><span class="mark">M</span><span>MServer <b>Studio</b></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>Overview</button>
+        <button class="nav-item" data-view="projects"><span class="nav-icon">▤</span>My servers<span class="nav-count" id="project-count">0</span></button>
+        <button class="nav-item" data-view="builder"><span class="nav-icon">＋</span>New server</button>
+        <button class="nav-item" data-view="rules"><span class="nav-icon">◇</span>Rule builder</button>
+      </nav>
+      <div class="side-bottom">
+        <div class="sidebar-note"><span class="tiny-dot"></span><span><b>Studio preview</b><small>Your files stay in this browser</small></span></div>
+        <div class="sidebar-links"><a href="docs.html">Getting started</a><a href="faq.html">FAQ</a><a href="https://github.com/rgxl-h2s/MServer">GitHub ↗</a></div>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div class="crumb"><span>Workspace</span><span class="slash">/</span><b id="page-crumb">Overview</b></div><div class="top-actions"><span class="local-status"><i></i> Saved locally</span><a class="icon-link" href="changelog.html" aria-label="What's new">↗</a><button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button></div></header>
+      <div id="notice-region" aria-live="polite"></div>
+      <section class="view active" id="view-home">
+        <div class="welcome-row"><div><p class="eyebrow">YOUR CREATIVE WORKSPACE</p><h1>Make a server<br>feel like <span class="muted">yours.</span></h1><p class="lead">Start with the essentials. Keep every choice clear, and your files in your hands.</p></div><div class="hero-art" aria-hidden="true"><div class="grid-cube"><span></span><i></i><b></b><em></em><small></small></div><div class="art-caption">A world of your own<br><span>Starts with a first step.</span></div></div></div>
+        <div class="action-row"><button class="button button-primary" data-go="builder"><span>＋</span> Create a server</button><button class="button button-quiet" data-go="projects">View my servers <span>→</span></button><span class="action-hint">No Java or terminal needed to get started</span></div>
+        <div class="section-head"><div><p class="eyebrow">GETTING STARTED</p><h2>A small start. A real foundation.</h2></div><a class="text-link" href="docs.html">Read the guide ↗</a></div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-icon">01</div><h3>Choose your setup</h3><p>Tell us what you want to build. Your settings become a portable project profile.</p><button class="card-link" data-go="builder">Create a profile <span>→</span></button></article>
+          <article class="feature-card"><div class="feature-icon">02</div><h3>Shape the experience</h3><p>Write down simple IF/DO rules. No code generated behind your back.</p><button class="card-link" data-go="rules">Design a rule <span>→</span></button></article>
+          <article class="feature-card"><div class="feature-icon">03</div><h3>Take it with you</h3><p>Export a ZIP with clear setup steps. No server binaries, no hidden installs.</p><button class="card-link" data-go="projects">Explore exports <span>→</span></button></article>
+        </div>
+        <figure class="studio-shot"><img src="assets/studio-preview.png" alt="MServer Studio overview showing the server workspace and project creation steps"><figcaption>The Studio workspace · preview build</figcaption></figure>
+        <figure class="studio-shot"><img src="assets/studio-setup.png" alt="MServer Studio guided server profile form with version, platform, memory, and purpose fields"><figcaption>Guided server profile setup · preview build</figcaption></figure>
+        <div class="honesty-strip"><span class="strip-mark">i</span><p><b>A note about this preview</b><br>Profiles and rule designs work today. Server compatibility checks, plugin installs, live controls, and world editing are still in development. <a href="roadmap.html">See the roadmap</a>.</p></div>
+        <div class="section-head saved-head"><div><p class="eyebrow">RECENT PROJECTS</p><h2>Your servers</h2></div><button class="text-link button-as-link" data-go="projects">All projects →</button></div>
+        <div class="project-grid" id="recent-projects"></div>
+      </section>
+      <section class="view" id="view-projects">
+        <div class="page-title"><p class="eyebrow">YOUR WORKSPACE</p><h1>My servers</h1><p>Profiles are stored in this browser. Export them to keep a portable copy.</p></div>
+        <div class="project-toolbar"><span id="project-summary">No saved profiles yet</span><button class="button button-primary button-small" data-go="builder">＋ New server</button></div>
+        <div class="project-grid" id="all-projects"></div>
+        <div class="empty-state" id="empty-projects"><div class="empty-glyph">▤</div><h2>A blank page is a good start.</h2><p>Create a server profile to see it here.</p><button class="button button-primary" data-go="builder">Create your first server</button></div>
+      </section>
+      <section class="view" id="view-builder">
+        <div class="page-title"><p class="eyebrow">NEW PROJECT · 01 / 02</p><h1>Start with the basics.</h1><p>We’ll help you turn a few choices into an organized project.</p></div>
+        <form id="profile-form" class="form-layout">
+          <div class="form-main">
+            <section class="form-card"><div class="card-heading"><span class="step-number">01</span><div><h2>Give it a name</h2><p>A name helps you find this project later.</p></div></div>
+              <label class="field-label" for="profile-name">Server name</label><input id="profile-name" name="name" maxlength="48" placeholder="e.g. Cedar Valley" required>
+              <div class="field-row"><div><label class="field-label" for="mc-version">Minecraft version</label><input id="mc-version" name="minecraftVersion" list="version-options" placeholder="Choose or enter a version" required autocomplete="off"><datalist id="version-options"></datalist><div class="field-help" id="version-status">Loading official version list…</div></div><label class="check-line snapshot-check"><input id="include-snapshots" type="checkbox"><span>Include snapshots</span></label></div>
+              <label class="field-label" for="software">Preferred server software</label><select id="software" name="software"><option>Paper</option><option>Vanilla</option><option>Purpur</option><option>Spigot</option><option>Fabric</option><option>Forge</option><option>NeoForge</option><option>Velocity</option><option>BungeeCord</option></select><p class="field-help">Preference only in this preview. Compatibility and download sources are not yet verified here.</p>
+            </section>
+            <section class="form-card"><div class="card-heading"><span class="step-number">02</span><div><h2>Make it fit your setup</h2><p>These are project notes, not a system scan.</p></div></div>
+              <div class="field-row"><div><label class="field-label" for="platform">Your platform</label><select id="platform" name="platform"><option>Windows</option><option>Linux</option><option>macOS</option><option>Other</option></select></div><div><label class="field-label" for="ram">Memory allocation</label><div class="input-suffix"><input id="ram" name="ramGb" type="number" min="1" max="1024" value="4" required><span>GB</span></div><div class="field-help" id="ram-hint">Approximate suggestion; adjust to your needs.</div></div></div>
+              <div class="field-row"><div><label class="field-label" for="purpose">What are you building?</label><select id="purpose" name="purpose"><option>Friends &amp; family</option><option>Survival community</option><option>Creative world</option><option>Mini-games</option><option>Learning &amp; testing</option><option>Other</option></select></div><div><label class="field-label" for="install-directory">Preferred project folder</label><input id="install-directory" name="directory" placeholder="Optional · e.g. ~/Minecraft/Cedar"><div class="field-help">A note only; browser exports download to your browser’s downloads folder.</div></div></div>
+              <label class="field-label" for="features">Plugins or features you have in mind</label><textarea id="features" name="features" rows="3" maxlength="500" placeholder="Optional notes, separated by commas"></textarea><div class="field-help">No plugins are searched for or installed by this preview.</div>
+            </section>
+            <div class="form-actions"><button type="button" class="button button-quiet" data-go="home">Cancel</button><button type="submit" class="button button-primary">Save project profile <span>→</span></button></div>
+          </div>
+          <aside class="form-aside"><div class="aside-card"><div class="aside-glyph">✳</div><p class="eyebrow">A GENTLER START</p><h3>Keep the important parts simple.</h3><p>You can adjust this profile later. The export only contains files you can review—never a server binary or silent install.</p><div class="aside-divider"></div><a href="docs.html">How setup works <span>↗</span></a></div><div class="aside-card compact-aside"><span class="tiny-dot"></span><p><b>Compatibility status</b><br>Not verified in this preview.</p></div></aside>
+        </form>
+      </section>
+      <section class="view" id="view-rules">
+        <div class="page-title"><p class="eyebrow">VISUAL RULE DESIGNER</p><h1>Describe what happens.</h1><p>Build a readable IF/DO rule. For now, designs are saved as data—not runnable plugins.</p></div>
+        <div class="rule-layout">
+          <form id="rule-form" class="rule-card">
+            <div class="rule-top"><span class="rule-badge">RULE 01</span><label class="field-label" for="rule-name">Rule name</label><input id="rule-name" name="name" maxlength="64" placeholder="e.g. Welcome new players" required></div>
+            <div class="rule-block if-block"><div class="block-label"><span class="block-dot"></span><b>IF</b><span>When this happens</span></div><label class="field-label" for="rule-condition">Choose an event</label><select id="rule-condition" name="condition" required><option value="">Select a condition…</option><option>Player joins</option><option>Player leaves</option><option>Player dies</option><option>Player falls</option><option>Player breaks a block</option><option>Player places a block</option><option>Player enters a region</option><option>Player sends a message</option><option>Server starts</option><option>Timer expires</option></select><label class="field-label" for="condition-details">Event details, if needed</label><input id="condition-details" name="conditionDetails" maxlength="160" placeholder="Region name or timer duration in seconds"><div class="field-help">Required for region and timer events. A rule currently supports one event.</div></div>
+            <div class="rule-connector"><span></span></div>
+            <div class="rule-block do-block"><div class="block-label"><span class="block-dot"></span><b>DO</b><span>Then do this</span></div><label class="field-label" for="rule-action">Choose an action</label><select id="rule-action" name="action" required><option value="">Select an action…</option><option>Send message</option><option>Broadcast message</option><option>Give item</option><option>Remove item</option><option>Teleport player</option><option>Change game mode</option><option>Give money</option><option>Execute permitted server command</option><option>Set variable</option><option>Reset player blocks</option><option>Apply effects</option></select><label class="field-label" for="action-details">Action details</label><input id="action-details" name="details" maxlength="240" placeholder="e.g. Welcome, {player}!"><div class="field-help">Required for this action. Use plain text or placeholders; no command is executed here.</div></div>
+            <label class="field-label profile-select-label" for="rule-profile">Save to profile</label><select id="rule-profile" name="profile" required><option value="">Choose a saved profile…</option></select>
+            <div class="rule-footer"><p>Saved designs are included in configured ZIP exports as `rules.json`.</p><button class="button button-primary" type="submit">Save rule <span>→</span></button></div>
+          </form>
+          <aside class="rule-aside"><div class="aside-card"><p class="eyebrow">DESIGNED TO BE CLEAR</p><h3>A rule you can read at a glance.</h3><p>Every action is explicit. In a later release, the compiler will check platform support and dependencies before it generates any plugin.</p><div class="mini-rule"><span>IF</span><p>Player joins</p><b>↓</b><span>DO</span><p>Send a welcome message</p></div><div class="compat-note"><span>!</span><p><b>Not executable yet</b><br>This preview supports one event and one action per rule. It won’t change server behavior.</p></div></div></aside>
+        </div>
+      </section>
+      <section class="view" id="view-detail"><div id="detail-content"></div></section>
+      <footer class="main-footer"><span>Thoughtful tools for your next world.</span><span><a href="changelog.html">What’s new</a> · <a href="https://github.com/rgxl-h2s/MServer">Open source on GitHub ↗</a></span></footer>
+    </main>
+  </div>
+  <dialog id="export-dialog" class="export-dialog"><form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close">×</button></form><p class="eyebrow">PORTABLE PROJECT</p><h2>Take your server with you.</h2><p>Choose what to put in the ZIP. No server JARs or third-party binaries are included.</p><div class="export-options"><button class="export-option" data-export="clean"><span class="option-icon">□</span><span><b>Clean server</b><small>Properties, setup scripts, and a getting-started guide.</small></span><span>→</span></button><button class="export-option" data-export="configured"><span class="option-icon">▣</span><span><b>Configured server</b><small>Clean package plus this profile and saved rule designs.</small></span><span>→</span></button></div><p class="dialog-fineprint">Exports are generated in your browser and saved to your downloads folder.</p></dialog>
+</body>
+</html>
