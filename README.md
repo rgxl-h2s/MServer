@@ -26,12 +26,13 @@ The Studio never silently overwrites a world, installs Java, accepts an EULA, or
 - Guided server profile creation, approximate browser RAM/OS detection, and best-effort loading of Minecraft versions from Mojang's official manifest.
 - Local profile persistence with explicit deletion confirmation.
 - A visual IF/DO rule designer with required-field validation and profile saving.
+- A browser-based isometric voxel editor with six editable starter maps, block painting, region copy/paste, camera rotation, undo/redo, spawn and border guides, local saving, and JSON import/export.
 - Clean/configured portable ZIP generation with server properties, setup/start scripts for Windows and Linux, and beginner instructions. ZIPs contain no server JAR or third-party binaries.
 - Responsive product pages, documentation, changelog, FAQ, and GitHub Pages deployment workflow.
 
 ## Honest MVP boundaries
 
-This is the first functional web MVP, not yet a native desktop server manager. Selecting Paper, Fabric, or another software records a preference; it does not establish version compatibility or fetch that software. Plugin search/installation, runnable plugin generation, live server controls, crash analysis, world editing, schematic conversion, and complete compatibility diagnostics are not implemented yet. Visual rules are saved as design data only; the exported ZIP does not execute them. The generated start scripts expect the user to provide a compatible `server.jar`.
+This is the first functional web MVP, not yet a native desktop server manager. Selecting Paper, Fabric, or another software records a preference; it does not establish version compatibility or fetch that software. Plugin search/installation, runnable plugin generation, live server controls, crash analysis, Minecraft world-folder editing, `.schem`/`.schematic` conversion, and complete compatibility diagnostics are not implemented yet. The voxel editor saves its own JSON map format; those JSON maps are not Minecraft world files. Visual rules are saved as design data only; the exported ZIP does not execute them. The generated start scripts expect the user to provide a compatible `server.jar`.
 
 The browser cannot inspect the host's installed Java versions or actual free memory, write to an arbitrary installation directory, or control a server process. RAM/OS detection is approximate and browser-dependent. See [the implementation roadmap](roadmap.html) for what comes next.
 
@@ -51,6 +52,8 @@ The first command runs unit tests for ZIP generation, rule validation, and expor
 - [Studio](index.html)
 - [Getting started](docs.html)
 - [Screenshot](assets/studio-preview.png)
+- [World editor screenshot](assets/map-editor-preview.png)
+- [World editor](map-editor.html)
 - [Full roadmap](docs/ROADMAP.md)
 - [FAQ](faq.html)
 - [Changelog](changelog.html)

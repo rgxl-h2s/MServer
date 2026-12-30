@@ -20,6 +20,7 @@
         <button class="nav-item" data-view="projects"><span class="nav-icon">▤</span>My servers<span class="nav-count" id="project-count">0</span></button>
         <button class="nav-item" data-view="builder"><span class="nav-icon">＋</span>New server</button>
         <button class="nav-item" data-view="rules"><span class="nav-icon">◇</span>Rule builder</button>
+        <a class="nav-item" href="map-editor.html"><span class="nav-icon">▦</span>World editor</a>
       </nav>
       <div class="side-bottom">
         <div class="sidebar-note"><span class="tiny-dot"></span><span><b>Studio preview</b><small>Your files stay in this browser</small></span></div>
@@ -37,10 +38,12 @@
           <article class="feature-card"><div class="feature-icon">01</div><h3>Choose your setup</h3><p>Tell us what you want to build. Your settings become a portable project profile.</p><button class="card-link" data-go="builder">Create a profile <span>→</span></button></article>
           <article class="feature-card"><div class="feature-icon">02</div><h3>Shape the experience</h3><p>Write down simple IF/DO rules. No code generated behind your back.</p><button class="card-link" data-go="rules">Design a rule <span>→</span></button></article>
           <article class="feature-card"><div class="feature-icon">03</div><h3>Take it with you</h3><p>Export a ZIP with clear setup steps. No server binaries, no hidden installs.</p><button class="card-link" data-go="projects">Explore exports <span>→</span></button></article>
+          <article class="feature-card"><div class="feature-icon">04</div><h3>Sketch a voxel world</h3><p>Place and shape blocks on a small isometric map, then export your editable design.</p><a class="card-link" href="map-editor.html">Open world editor <span>→</span></a></article>
         </div>
         <figure class="studio-shot"><img src="assets/studio-preview.png" alt="MServer Studio overview showing the server workspace and project creation steps"><figcaption>The Studio workspace · preview build</figcaption></figure>
         <figure class="studio-shot"><img src="assets/studio-setup.png" alt="MServer Studio guided server profile form with version, platform, memory, and purpose fields"><figcaption>Guided server profile setup · preview build</figcaption></figure>
-        <div class="honesty-strip"><span class="strip-mark">i</span><p><b>A note about this preview</b><br>Profiles and rule designs work today. Server compatibility checks, plugin installs, live controls, and world editing are still in development. <a href="roadmap.html">See the roadmap</a>.</p></div>
+        <figure class="studio-shot"><img src="assets/map-editor-preview.png" alt="MServer Studio isometric voxel editor with a starter survival map, block palette, tools, and spawn marker"><figcaption>Browser-based voxel map editor · preview build</figcaption></figure>
+        <div class="honesty-strip"><span class="strip-mark">i</span><p><b>A note about this preview</b><br>Profiles, rule designs, and a basic voxel editor work in your browser. Server compatibility, plugin installs, live controls, and Minecraft world-file support are still in development. <a href="roadmap.html">See the roadmap</a>.</p></div>
         <div class="section-head saved-head"><div><p class="eyebrow">RECENT PROJECTS</p><h2>Your servers</h2></div><button class="text-link button-as-link" data-go="projects">All projects →</button></div>
         <div class="project-grid" id="recent-projects"></div>
       </section>

@@ -14,10 +14,11 @@
     <p class="eyebrow">HELP CENTER</p><h1>Good questions.<br><span class="muted">Straight answers.</span></h1>
     <details class="faq-item" open><summary>Does the ZIP include a Minecraft server JAR?</summary><p>No. Server software has its own distribution terms. The export includes setup guidance and scripts, and tells you to obtain the JAR from the selected project's official source.</p></details>
     <details class="faq-item"><summary>Will my visual rules run on my server?</summary><p>Not yet. The rule builder validates and saves rule design JSON; a tested plugin compiler is a later roadmap stage.</p></details>
+    <details class="faq-item"><summary>Can I edit Minecraft maps in the website?</summary><p>The browser MVP has an isometric voxel editor with six starter maps, block editing, region transforms, local saving, and JSON import/export. It does not import or export `.schem` files or Minecraft world folders, so its maps are not playable server worlds yet.</p></details>
     <details class="faq-item"><summary>Does the Studio check that my server software works with my version?</summary><p>No compatibility claim is made by this MVP. The version list comes from Mojang's official manifest, but software compatibility and Java requirements are not yet verified by the Studio.</p></details>
     <details class="faq-item"><summary>Can it install Java or start an existing server?</summary><p>No. Browser security prevents the website from inspecting your installed Java or controlling local processes. The included scripts only check that Java and a server JAR are present.</p></details>
     <details class="faq-item"><summary>Where are profiles stored?</summary><p>In local browser storage on this device. They are not synced or backed up. Export ZIPs to keep portable copies.</p></details>
-    <details class="faq-item"><summary>Does the app overwrite an existing world?</summary><p>No. This version does not open or modify world directories. Exports create new packages only.</p></details>
+    <details class="faq-item"><summary>Does the app overwrite an existing world?</summary><p>It never silently replaces a map: loading a starter template or importing over a non-empty editor map asks first. The editor uses its own JSON files and does not open or modify Minecraft world directories.</p></details>
     <a class="text-link" href="docs.html">Read the getting-started guide ↗</a>
   </main>
   <footer class="site-footer"><span>Made for people building their first server.</span><span>Open source · No binary bundles</span></footer>

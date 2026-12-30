@@ -9,6 +9,7 @@ Build a creative, beginner-first Minecraft server tool that makes safe, understa
 - Deliver a responsive GitHub Pages Studio without a build chain or third-party dependencies.
 - Create and locally save server profiles; read the official Mojang version manifest where network access permits.
 - Let users author and validate IF/DO rule designs without presenting designs as executable plugins.
+- Deliver a basic isometric voxel editor with editable starter maps, block tools, region transforms, history, spawn/border guides, local persistence, and its own validated JSON interchange format.
 - Export a real ZIP with properties, scripts, setup instructions, and optional profile/rule data.
 - Do not redistribute server binaries, install software, accept the EULA, or overwrite worlds.
 - Include a user guide, limitations, changelog, FAQ, automated tests, and Pages deployment.
@@ -39,12 +40,12 @@ Build a creative, beginner-first Minecraft server tool that makes safe, understa
 - Generate and test installable plugins for a declared platform/version matrix. Reject unknown or unsafe combinations with specific explanations.
 - For ownership-based block rollback, persist ownership, handle unloaded chunks and offline players, and test crash/restart behavior before release.
 
-## Stage 6 — 3D world editor and interchange
+## Stage 6 — Advanced 3D world editor and Minecraft interchange
 
-- Add a real voxel renderer, camera/navigation, editing history, selections, transforms, spawn/border tools, and safe world-file writes.
-- Implement schematic import/export only after format compatibility and licensing are verified; preserve original files and test round trips.
+- Extend the browser isometric editor with a real 3D camera/rendering pipeline, richer selection tools, and larger maps.
+- Implement Minecraft world-folder and schematic import/export only after format compatibility and licensing are verified; preserve originals and test round trips.
 - Deliver editable templates and end-to-end exported-world tests.
 
 ## Exit criteria for the MVP
 
-The project is considered a working first increment when a user can open the site, create and save a server profile, author a validated visual rule, export a readable ZIP with platform scripts, run the automated tests, and understand exactly what the export does not do. The current repository meets this limited MVP scope; later stages above are not represented as shipped features.
+The project is considered a working first increment when a user can open the site, create and save a server profile, author a validated visual rule, edit a voxel starter map, save/import/export its JSON format, export a readable server ZIP, run automated tests, and understand exactly what the exports do not do. The current repository meets this limited MVP scope; later stages above are not represented as shipped features.

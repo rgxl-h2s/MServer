@@ -20,6 +20,12 @@ Save the profile. It is stored in this browser only. Use **Export** to make a po
 
 Open **Rule builder**, choose one event and one action, name the rule, and save it to an existing profile. Region and timer events require event details; actions require their parameters. Rules are exported as editable JSON design data. Multiple conditions, AND/OR chains, and executable plugins are not implemented yet.
 
+## Edit a voxel map
+
+Open **World editor** from the Studio sidebar. Start from one of six editable starter maps, pick a tool and block, then click the isometric canvas to place, remove, or paint blocks. Use Region to mark a rectangle, Copy/Paste to duplicate it, and Rotate/Mirror to transform copied blocks. Drag to pan, Q/E or the rotation buttons to turn the view, and the wheel or zoom slider to zoom. Ctrl+Z/Ctrl+Y undo and redo edits. Maps autosave in this browser; **Export JSON** downloads a portable MServer Studio map file.
+
+This is an isometric voxel editor, not a Minecraft world-file writer. Its JSON files are not `.schem`/`.schematic` files and cannot be dropped into a server as a playable world.
+
 ## Prepare an exported server
 
 Unzip your package into a folder, obtain the server JAR from the official distribution page of the software you chose, and place the JAR in the folder as `server.jar`. Review the generated README and properties. Run `setup.bat` on Windows or `./setup.sh` on Linux/macOS, then accept the server software's EULA yourself by editing `eula.txt` only after reading its terms. Start with `start.bat` or `./start.sh`.

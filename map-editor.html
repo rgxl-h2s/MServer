@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <meta name="description" content="Build and edit small voxel worlds in MServer Studio. Save maps locally or export them as JSON.">
+  <title>World editor — MServer Studio</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/map-editor.js"></script>
+</head>
+<body class="map-page">
+  <header class="map-header">
+    <a class="wordmark" href="index.html"><span class="mark">M</span><span>MServer <b>Studio</b></span></a>
+    <div class="map-breadcrumb"><span>CREATIVE TOOLS</span><b>/</b><strong>WORLD EDITOR</strong></div>
+    <div class="map-header-actions"><span class="local-status"><i></i><span id="save-status">Saved in this browser</span></span><a class="button button-quiet button-small" href="index.html">← Studio</a></div>
+  </header>
+  <main class="map-editor-shell">
+    <div class="map-page-title">
+      <div><p class="eyebrow">MServer STUDIO · VOXEL TOOLS</p><h1>Shape a little world.</h1><p>Place blocks in an isometric view, try a starter map, then save or export your design.</p></div>
+      <div class="map-title-field"><label for="world-title">WORLD NAME</label><input id="world-title" maxlength="48" value="Survival spawn"></div>
+    </div>
+    <div class="map-toolbar panel">
+      <div class="template-picker"><label for="template-select">START FROM</label><select id="template-select"></select><button class="button button-quiet button-small" id="load-template">Load map</button></div>
+      <div class="toolbar-separator"></div>
+      <div class="history-actions"><button class="tool-button" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo">↶<span>Undo</span></button><button class="tool-button" id="redo" title="Redo (Ctrl+Y)" aria-label="Redo">↷<span>Redo</span></button></div>
+      <div class="toolbar-separator"></div>
+      <div class="clipboard-actions"><button class="tool-button" id="copy-region" title="Copy selected region">▢<span>Copy</span></button><button class="tool-button" id="paste-region" title="Paste at cursor">▣<span>Paste</span></button><button class="tool-button" id="rotate-clipboard" title="Rotate copied blocks">⟳<span>Rotate</span></button><button class="tool-button" id="mirror-clipboard" title="Mirror copied blocks">⇋<span>Mirror</span></button></div>
+      <div class="toolbar-spacer"></div>
+      <button class="button button-quiet button-small" id="import-world">Import JSON</button><input id="import-file" type="file" accept=".json,application/json" hidden>
+      <button class="button button-primary button-small" id="export-world">Export JSON <span>↓</span></button>
+    </div>
+    <div class="map-workspace">
+      <section class="viewport-panel panel" aria-label="3D voxel world canvas">
+        <div class="viewport-toolbar"><span class="viewport-label"><i></i> ISOMETRIC VIEW</span><div class="camera-tools"><button class="tool-button" id="camera-left" title="Rotate camera left">⟲</button><button class="tool-button" id="camera-right" title="Rotate camera right">⟳</button><label for="zoom-level">ZOOM</label><input id="zoom-level" type="range" min="0.65" max="1.5" step="0.05" value="1"></div></div>
+        <div class="canvas-wrap"><canvas id="world-canvas" tabindex="0" aria-label="Interactive voxel map. Click to edit; use W A S D to move the cursor, Q and E to rotate the view, and the mouse wheel to zoom."></canvas><div class="canvas-hint">CLICK TO EDIT <span>·</span> DRAG TO PAN <span>·</span> W A S D TO MOVE <span>·</span> Q / E TO ROTATE</div></div>
+        <div class="viewport-footer"><span id="cursor-status">Choose a tool, then click a tile.</span><span id="map-stats">0 blocks · 24 × 24</span></div>
+      </section>
+      <aside class="editor-panel panel">
+        <div class="editor-section">
+          <div class="editor-section-heading"><p class="eyebrow">01 · EDIT TOOL</p><span id="active-tool-label">PLACE</span></div>
+          <div class="tool-grid" role="group" aria-label="Edit tool">
+            <button class="edit-tool active" data-tool="place"><span>＋</span>Place</button>
+            <button class="edit-tool" data-tool="remove"><span>−</span>Remove</button>
+            <button class="edit-tool" data-tool="paint"><span>◩</span>Paint</button>
+            <button class="edit-tool" data-tool="region"><span>□</span>Region</button>
+            <button class="edit-tool" data-tool="spawn"><span>⚑</span>Spawn</button>
+            <button class="edit-tool" data-tool="select"><span>⌖</span>Select</button>
+          </div>
+        </div>
+        <div class="editor-section">
+          <div class="editor-section-heading"><p class="eyebrow">02 · BLOCK PALETTE</p><span id="selected-block-label">GRASS</span></div>
+          <div class="block-palette" id="block-palette" role="group" aria-label="Block palette"></div>
+        </div>
+        <div class="editor-section world-settings">
+          <div class="editor-section-heading"><p class="eyebrow">03 · WORLD SETTINGS</p></div>
+          <label class="setting-label" for="border-size">World border <span id="border-value">20 × 20</span></label>
+          <input id="border-size" type="range" min="8" max="24" step="2" value="20">
+          <p class="field-help">Border guide only; it does not change a Minecraft world file.</p>
+          <div class="spawn-readout" id="spawn-readout">Spawn · 12, 12</div>
+        </div>
+        <div class="editor-section editor-danger">
+          <button class="text-button" id="clear-world">Clear blocks</button>
+          <p class="field-help">Your map autosaves here. Clear asks before removing blocks.</p>
+        </div>
+      </aside>
+    </div>
+    <div class="map-notice"><span>i</span><p><b>What this editor exports</b><br>Editable MServer Studio JSON only. This browser MVP does not write Minecraft world folders or import/export `.schem` and `.schematic` files.</p></div>
+    <footer class="map-footer"><span>Maps stay in this browser until you export them.</span><a href="roadmap.html">See what’s planned ↗</a></footer>
+    <div class="sr-only" id="editor-announcements" aria-live="polite"></div>
+  </main>
+</body>
+</html>
