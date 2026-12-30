@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <title>Roadmap — MServer Studio</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="document-page">
+  <header class="site-header"><a class="wordmark" href="index.html"><span class="mark">M</span><span>MServer <b>Studio</b></span></a><nav class="site-nav"><a href="index.html">Studio</a><a href="docs.html">Docs</a><a href="changelog.html">Changelog</a><a href="faq.html">FAQ</a><a class="github-link" href="https://github.com/rgxl-h2s/MServer">GitHub ↗</a></nav></header>
+  <main class="document-layout">
+    <p class="eyebrow">PRODUCT PLAN</p><h1>Build trust<br><span class="muted">one layer at a time.</span></h1>
+    <p class="doc-intro">The current release is a working browser MVP. Each next stage adds real capabilities only when its data, permissions, and safety behavior can be tested.</p>
+    <article class="roadmap-stage"><span class="stage-status">SHIPPED · MVP</span><h2>01 · Browser project foundation</h2><p>Project profiles, official version manifest lookup, visual rule designs, browser-local saving, real ZIP exports, platform scripts, docs, and GitHub Pages.</p></article>
+    <article class="roadmap-stage"><span class="stage-status">PLANNED</span><h2>02 · Desktop and verified compatibility</h2><p>Evaluate Tauri with a TypeScript/React frontend and scoped Rust host. Add permission-gated file/process access and compatibility data sourced from official Minecraft and server-platform metadata. Unknown combinations remain unknown.</p></article>
+    <article class="roadmap-stage"><span class="stage-status">PLANNED</span><h2>03 · Server lifecycle and recovery</h2><p>Supervised start/stop, readable live console, configuration screens, and player tools. Add visible backup/restore previews and never replace worlds or settings without confirmation.</p></article>
+    <article class="roadmap-stage"><span class="stage-status">PLANNED</span><h2>04 · Trusted plugin discovery</h2><p>Use authorized catalogs and documented APIs. Preserve attribution, licensing, checksums, and source URLs; check dependencies and compatibility before offering an install.</p></article>
+    <article class="roadmap-stage"><span class="stage-status">PLANNED</span><h2>05 · Tested visual-rule compiler</h2><p>Define a typed rule schema and generate only declared platform/version combinations. Test persistence, offline users, unloaded chunks, restarts, and safe command permissions before enabling generated plugins.</p></article>
+    <article class="roadmap-stage"><span class="stage-status">PLANNED</span><h2>06 · Voxel world editor</h2><p>Build camera/navigation, block editing, selection/history, spawn and border tools, then verified schematic conversion and round-trip tests. Keep originals and require confirmation before world changes.</p></article>
+    <p class="roadmap-footnote">These planned stages are not shipped features. See the <a href="changelog.html">changelog</a> for implementation notes and <a href="https://github.com/rgxl-h2s/MServer/blob/main/docs/ROADMAP.md">the repository roadmap</a> for full technical details.</p>
+  </main>
+  <footer class="site-footer"><span>Made for people building their first server.</span><span>Open source · No binary bundles</span></footer>
+</body>
+</html>
